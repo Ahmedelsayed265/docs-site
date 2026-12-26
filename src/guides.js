@@ -2,8 +2,8 @@
 import { useSyncExternalStore } from 'react';
 export const GUIDES = [
   { name: 'ابدأ من هنا', items: [
+    { id: 'install', name: 'الشراء والتفعيل', text: 'من سوق ثيمات زد إلى متجرك، خطوة بخطوة' },
     { id: 'quick-start', name: 'البداية السريعة', text: 'من ثيم فاضي إلى متجر مرتب في ست خطوات' },
-    { id: 'install', name: 'التركيب والتحديث', text: 'ترفع الثيم وتحدّثه بدون ما تخسر شغلك' },
     { id: 'homepage', name: 'بناء الصفحة الرئيسية', text: 'كيف تضيف الأقسام وترتبها' },
     { id: 'launch', name: 'قبل الإطلاق', text: 'قائمة فحص تحفظ تقدمك' } ] },
   { name: 'الشكل والهوية', items: [

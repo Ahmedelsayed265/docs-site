@@ -1,0 +1,3 @@
+import { renderToString } from 'react-dom/server'; import { StaticRouter } from 'react-router-dom'; import App from './App.jsx'; import { ready, GUIDES } from './guides.js'; import { titles } from './titles.js'; import data from './data/index.json';
+export const routes = ['/', '/sections', '/settings', '/planner', ...GUIDES.flatMap((g) => g.items.map((i) => '/guides/' + i.id)), ...data.sections.map((s) => '/sections/' + s.id), ...data.groups.map((g) => '/settings/' + g.id)];
+export const render = async (url) => { await ready(url.slice(1)); return { html: renderToString(<StaticRouter location={url}><App /></StaticRouter>), ...titles(url) }; };

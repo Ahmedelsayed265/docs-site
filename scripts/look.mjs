@@ -1,0 +1,4 @@
+// Pictures of the docs pages to look at: node docs-site/scripts/look.mjs port width dark(0|1) name=/url ...
+import { start, zz } from '../../tools/qa/lib.mjs'; const [, , port, w, dark, ...pages] = process.argv; const { c, ev, shot, errs, end } = await start(+port, +w, +w < 600 ? 844 : 860);
+for (const p of pages) { const [n, u, act] = p.split('='); await c('Page.navigate', { url: 'http://localhost:4173' + u }); await zz(1300); if (+dark) await ev(`document.documentElement.dataset.theme='dark'`); if (act) await ev(act.startsWith('y') ? `scrollTo(0,${act.slice(1)})` : act.startsWith('t') ? `[...document.querySelectorAll('button')].find(b=>b.textContent.includes('${act.slice(1)}')).click()` : `document.querySelector('${act}').click()`); await zz(600); await shot('docs-' + n); }
+console.log(errs.join('\n') || 'no errors'); end();

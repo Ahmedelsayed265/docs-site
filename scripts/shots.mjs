@@ -12,7 +12,7 @@ const S = phone ? 1.6 : 1;
 
 if (job.startsWith('home') || job.startsWith('extra')) {
   const map = {}; for (const f of fs.readdirSync('theme/sections').filter((f) => f.endsWith('.jinja'))) { const m = fs.readFileSync('theme/sections/' + f, 'utf8').match(/sec\(s, ?'([^']+)'/); map[(m ? m[1].split(' ')[0] : f.slice(0, -6))] = f.slice(0, -6); }
-  const live = { walk: .3, film: .25, gateway: .75, stack: .45, chapter: .5 };   // scenes that play while scrolling: how far along to photograph them
+  const live = { film: .25, gateway: .75, stack: .45, chapter: .5 };   // scenes that play while scrolling: how far along to photograph them
   await size(H); if (job.startsWith('extra')) for (const s of ['rw-cof-01', 'rw-per-04', 'rw-aba-02', 'rw-dat-01']) await go(`${B}/products/${s}?demo=rewaq&lang=ar`, 900);   // so "recently viewed" has something to show
   await go(`${B}/?demo=rewaq&lang=ar&home=${job.startsWith('home') ? 'start' : 'docs'}`, 3000); await quiet();
   const n = await ev(`window.__s=[...document.querySelectorAll('main > .r-section, main > section, main > div, main .r-spacer, main [data-recent] .r-section')];return __s.length`); const done = new Set();
@@ -20,7 +20,7 @@ if (job.startsWith('home') || job.startsWith('extra')) {
     const key = await ev(`return (__s[${i}].className.match(/r-sec-([a-z0-9-]+)/)||[])[1]||(__s[${i}].matches('.r-spacer')?'spacer':'')`), id = key === 'spacer' ? 'spacer' : map[key]; if (!id || done.has(id) || (only && !only.split(',').includes(id))) continue; done.add(id);
     const scene = live[id] !== undefined; await size(scene ? H : (phone ? 1500 : 1300));
     await ev(`const e=__s[${i}];e.scrollIntoView({block:'start',behavior:'instant'});await new Promise(r=>setTimeout(r,500));const r=e.getBoundingClientRect();if(${scene})scrollTo({top:scrollY+r.top+Math.max(0,r.height-innerHeight)*${live[id] ?? 0}-(${id === 'chapter'}?(innerHeight-r.height)/2:0),behavior:'instant'});else scrollTo({top:scrollY+r.top-40,behavior:'instant'});document.querySelectorAll('.r-header-wrap').forEach(h=>h.style.visibility='hidden')`);
-    await zz(phone ? 1500 : 1300);
+    await zz(id === 'walk' ? 3200 : phone ? 1500 : 1300);   // the curved gallery turns once first
     const b = await ev(`const r=__s[${i}].getBoundingClientRect();return {x:0,y:r.top,w:innerWidth,h:r.height,sy:scrollY,vh:innerHeight}`); if (!b || b.h < 8) { console.log('empty', id); continue; }
     const top = Math.max(0, b.y), h = Math.min(b.h - (top - b.y), b.vh - top); await save(`${id}-${phone ? 'm' : 'd'}`, 0, b.sy + top, W, Math.round(h), S);
   }

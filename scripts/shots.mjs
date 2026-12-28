@@ -1,4 +1,5 @@
 // Pictures for the docs, taken from the theme's own local store (tools/qa/bare.py must be running on 8767).
+// PAGE=year uses the New Year sample page, the only one with the section turn.
 // node docs-site/scripts/shots.mjs port job    job = home-d | home-m | extra-d | extra-m | headers | footers | cards | palettes | pages
 import { start, zz } from '../../tools/qa/lib.mjs'; import fs from 'node:fs'; import path from 'node:path';
 const [, , port, job, only] = process.argv, B = 'http://127.0.0.1:8767', OUT = path.resolve('docs-site/public/shots'); fs.mkdirSync(OUT, { recursive: true });
@@ -12,9 +13,9 @@ const S = phone ? 1.6 : 1;
 
 if (job.startsWith('home') || job.startsWith('extra')) {
   const map = {}; for (const f of fs.readdirSync('theme/sections').filter((f) => f.endsWith('.jinja'))) { const m = fs.readFileSync('theme/sections/' + f, 'utf8').match(/sec\(s, ?'([^']+)'/); map[(m ? m[1].split(' ')[0] : f.slice(0, -6))] = f.slice(0, -6); }
-  const live = { film: .25, gateway: .75, stack: .45, chapter: .5 };   // scenes that play while scrolling: how far along to photograph them
+  const live = { film: .25, gateway: .75, stack: .45, chapter: .5, turn: .45 };   // scenes that play while scrolling: how far along to photograph them
   await size(H); if (job.startsWith('extra')) for (const s of ['rw-cof-01', 'rw-per-04', 'rw-aba-02', 'rw-dat-01']) await go(`${B}/products/${s}?demo=rewaq&lang=ar`, 900);   // so "recently viewed" has something to show
-  await go(`${B}/?demo=rewaq&lang=ar&home=${job.startsWith('home') ? 'start' : 'docs'}`, 3000); await quiet();
+  await go(`${B}/?demo=rewaq&lang=ar&home=${process.env.PAGE || (job.startsWith('home') ? 'start' : 'docs')}&s.extras_popup_delay=60`, 3000); await quiet();
   const n = await ev(`window.__s=[...document.querySelectorAll('main > .r-section, main > section, main > div, main .r-spacer, main [data-recent] .r-section')];return __s.length`); const done = new Set();
   for (let i = 0; i < n; i++) {
     const key = await ev(`return (__s[${i}].className.match(/r-sec-([a-z0-9-]+)/)||[])[1]||(__s[${i}].matches('.r-spacer')?'spacer':'')`), id = key === 'spacer' ? 'spacer' : map[key]; if (!id || done.has(id) || (only && !only.split(',').includes(id))) continue; done.add(id);

@@ -35,7 +35,8 @@ if (job.startsWith('home') || job.startsWith('extra')) {
     await save(`${job.slice(0, -1)}-${v}`, 0, y, W, Math.round(h), .8);
   }
   else for (const [name, url, w, h] of [['page-home', '/?home=start', 1280, 800], ['page-home-m', '/?home=start', 390, 800], ['page-listing', '/products', 1280, 800], ['page-listing-m', '/products', 390, 800], ['page-product', '/products/rw-cof-01', 1280, 800], ['page-product-m', '/products/rw-cof-01', 390, 800], ['page-cart', '/cart', 1280, 800], ['page-dark', '/?home=start&dark=1', 1280, 800]]) {
-    await c('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 }); await go(`${B}${url}${url.includes('?') ? '&' : '?'}demo=rewaq&lang=ar`, 2500); await quiet(); if (name === 'page-dark') { await ev(`document.documentElement.dataset.theme='dark'`); await zz(800); }
+    if (only && !only.split(',').includes(name)) continue;
+    await c('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 }); await go(`${B}${url}${url.includes('?') ? '&' : '?'}demo=rewaq&lang=ar&s.extras_popup_delay=60`, 2500); await quiet(); if (name === 'page-dark') { await ev(`document.documentElement.dataset.theme='dark'`); await zz(800); }
     await save(name, 0, 0, w, h, w < 600 ? 1.6 : 1);
   }
   console.log(job, 'done');

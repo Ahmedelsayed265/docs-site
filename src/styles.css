@@ -95,3 +95,4 @@ article strong{font-weight:600}article :not(pre)>code:not([style]){background:va
 @media(max-width:480px){.brand span{display:none}.paths{grid-template-columns:1fr}.check-top{flex-wrap:wrap;gap:8px 14px}.plan ol .thumb{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,.side,.toc,.turn,.foot{display:none}.doc{display:block}}
+.shot.tall { max-inline-size: 21rem; margin-inline: auto; }
